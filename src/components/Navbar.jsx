@@ -4,11 +4,11 @@ import logo from '../assets/logo.png';
 
 const Navbar = () => {
      const links = <>
-    <li> <NavLink className="font-semibold text-[16px]">Home</NavLink> </li>
-    <li> <NavLink className="font-semibold text-[16px]">Available Foods</NavLink> </li>
-    <li> <NavLink className="font-semibold text-[16px]">Add Food</NavLink> </li>
-    <li> <NavLink className="font-semibold text-[16px]">Manage My Foods</NavLink> </li>
-    <li> <NavLink className="font-semibold text-[16px]">My Food Request</NavLink> </li>
+    <li> <NavLink className="font-semibold ">Home</NavLink> </li>
+    <li> <NavLink className="font-semibold ">Available Foods</NavLink> </li>
+    <li> <NavLink className="font-semibold ">Add Food</NavLink> </li>
+    <li> <NavLink className="font-semibold ">Manage My Foods</NavLink> </li>
+    <li> <NavLink className="font-semibold ">My Food Request</NavLink> </li>
     </>
 
     return (
@@ -35,8 +35,8 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="navbar-end gap-2">
-                <Link className="btn btn-neutral">Login</Link>
-                <Link className="btn btn-neutral">Register</Link>
+                <Link className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Login</Link>
+                <Link className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Register</Link>
             </div>
         </div>
     )

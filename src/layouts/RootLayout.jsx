@@ -1,9 +1,10 @@
 import { Outlet } from "react-router";
 import Navbar from "../components/Navbar";
+import Footer from "../components/Footer";
 
 const RootLayout = () => {
-   
-    return(
+
+    return (
         <div className="max-w-11/12 mx-auto">
             <div>
                 <Navbar></Navbar>
@@ -11,7 +12,9 @@ const RootLayout = () => {
 
             <Outlet></Outlet>
 
-            Footer parts
+            <footer>
+                <Footer></Footer>
+            </footer>
         </div>
     )
 }
