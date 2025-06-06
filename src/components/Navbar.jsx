@@ -26,7 +26,7 @@ const Navbar = () => {
                     </ul>
                 </div>
                 <div className="">
-                    <img className="w-20 rounded-full" src={logo} alt="Logo" />
+                    <Link to="/"><img className="w-20 rounded-full" src={logo} alt="Logo" /></Link>
                 </div>
             </div>
             <div className="navbar-center hidden lg:flex">
@@ -35,8 +35,8 @@ const Navbar = () => {
                 </ul>
             </div>
             <div className="navbar-end gap-2">
-                <Link className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Login</Link>
-                <Link className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Register</Link>
+                <Link to="/login" className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Login</Link>
+                <Link to="/register" className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Register</Link>
             </div>
         </div>
     )
