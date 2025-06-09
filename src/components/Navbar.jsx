@@ -6,11 +6,11 @@ import { AuthContext } from "../contexts/AuthContext";
 
 const Navbar = () => {
     const links = <>
-        <li> <NavLink className="font-semibold ">Home</NavLink> </li>
-        <li> <NavLink className="font-semibold ">Available Foods</NavLink> </li>
-        <li> <NavLink className="font-semibold ">Add Food</NavLink> </li>
-        <li> <NavLink className="font-semibold ">Manage My Foods</NavLink> </li>
-        <li> <NavLink className="font-semibold ">My Food Request</NavLink> </li>
+        <li> <NavLink to="/" className="font-semibold ">Home</NavLink> </li>
+        <li> <NavLink to="/available-foods" className="font-semibold ">Available Foods</NavLink> </li>
+        <li> <NavLink to="/add-food" className="font-semibold ">Add Food</NavLink> </li>
+        <li> <NavLink to="/manage-foods" className="font-semibold ">Manage My Foods</NavLink> </li>
+        <li> <NavLink to="/my-food-requests" className="font-semibold ">My Food Request</NavLink> </li>
     </>
 
     const { user, logOutUser } = use(AuthContext);
