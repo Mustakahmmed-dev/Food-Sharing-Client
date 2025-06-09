@@ -1,7 +1,10 @@
 import { FaGoogle } from "react-icons/fa";
 import { Link } from "react-router";
+import { AuthContext } from "../contexts/AuthContext";
+import { use } from "react";
 
 const Login = () => {
+    
     return (
         <div className="hero  min-h-screen">
                 
@@ -12,12 +15,13 @@ const Login = () => {
                         <form action="">
                             <fieldset className="fieldset">
                                 <label className="label">Email</label>
-                                <input type="email" className="input w-full" placeholder="Email" />
+                                <input type="email" name="email" className="input w-full" placeholder="Email" />
                                 <label className="label">Password</label>
-                                <input type="password" className="input w-full" placeholder="Password" />
+                                <input type="password" name="password" className="input w-full" placeholder="Password" />
                                 <button className="btn btn-neutral mt-4">Login</button>
                             </fieldset>
                         </form>
+                        
                         <p>Don't have an account? Please <Link to="/register" className="text-blue-500 font-bold underline">Register</Link> </p>
                     </div>
                 </div>

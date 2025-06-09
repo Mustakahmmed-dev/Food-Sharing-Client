@@ -1,15 +1,20 @@
 import { Link, NavLink } from "react-router";
 import logo from '../assets/logo.png';
+import { use } from "react";
+import { AuthContext } from "../contexts/AuthContext";
 
 
 const Navbar = () => {
-     const links = <>
-    <li> <NavLink className="font-semibold ">Home</NavLink> </li>
-    <li> <NavLink className="font-semibold ">Available Foods</NavLink> </li>
-    <li> <NavLink className="font-semibold ">Add Food</NavLink> </li>
-    <li> <NavLink className="font-semibold ">Manage My Foods</NavLink> </li>
-    <li> <NavLink className="font-semibold ">My Food Request</NavLink> </li>
+    const links = <>
+        <li> <NavLink className="font-semibold ">Home</NavLink> </li>
+        <li> <NavLink className="font-semibold ">Available Foods</NavLink> </li>
+        <li> <NavLink className="font-semibold ">Add Food</NavLink> </li>
+        <li> <NavLink className="font-semibold ">Manage My Foods</NavLink> </li>
+        <li> <NavLink className="font-semibold ">My Food Request</NavLink> </li>
     </>
+
+    const { user } = use(AuthContext);
+
 
     return (
         <div className="navbar bg-base-100 shadow-sm">
@@ -21,8 +26,8 @@ const Navbar = () => {
                     <ul
                         tabIndex={0}
                         className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                       {links}
-                        
+                        {links}
+
                     </ul>
                 </div>
                 <div className="">
@@ -31,12 +36,23 @@ const Navbar = () => {
             </div>
             <div className="navbar-center hidden lg:flex">
                 <ul className="menu menu-horizontal px-1">
-                   {links}
+                    {links}
                 </ul>
             </div>
             <div className="navbar-end gap-2">
-                <Link to="/login" className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Login</Link>
-                <Link to="/register" className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Register</Link>
+                {
+                    user ? <>
+                        <img className="w-14 rounded-full outline-green-400 outline-1" src={user && user.photoURL} alt="User profile photo" />
+                        <button className="btn btn-neutral">Log Out</button>
+                    </>
+                        :
+                        <>
+                            <Link to="/login" className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Login</Link>
+                            <Link to="/register" className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Register</Link>
+                        </>
+
+                }
+
             </div>
         </div>
     )
