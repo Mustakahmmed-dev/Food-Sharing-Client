@@ -13,7 +13,7 @@ const Navbar = () => {
         <li> <NavLink className="font-semibold ">My Food Request</NavLink> </li>
     </>
 
-    const { user } = use(AuthContext);
+    const { user, logOutUser } = use(AuthContext);
 
 
     return (
@@ -43,7 +43,7 @@ const Navbar = () => {
                 {
                     user ? <>
                         <img className="w-14 rounded-full outline-green-400 outline-1" src={user && user.photoURL} alt="User profile photo" />
-                        <button className="btn btn-neutral">Log Out</button>
+                        <button onClick={logOutUser} className="btn btn-neutral">Log Out</button>
                     </>
                         :
                         <>

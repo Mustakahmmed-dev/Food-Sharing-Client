@@ -12,10 +12,24 @@ const AuthProvider = ({children}) => {
     const createUser = (email, password) => {
         return createUserWithEmailAndPassword(auth, email, password);
     }
-
      const updateUser = (updatedUser) => {
         return updateProfile(auth.currentUser, updatedUser);
     };
+
+     const logOutUser = () => {
+        setLoading(true);
+        return signOut(auth);
+    }
+
+    const loginUser = (email, password) => {
+        return signInWithEmailAndPassword(auth, email, password);
+    }
+
+    const provider = new GoogleAuthProvider();
+
+    const handleGoogleLogin = () => {
+        return signInWithPopup(auth, provider);
+    }
 
     useEffect(() => {
         const loggedUser = onAuthStateChanged(auth, (currentUser) => {
@@ -33,7 +47,10 @@ const AuthProvider = ({children}) => {
         setUser,
         updateUser,
         loading,
-        setLoading
+        setLoading,
+        logOutUser,
+        loginUser,
+        handleGoogleLogin
     }
 
     return <AuthContext value={userInfo}>
