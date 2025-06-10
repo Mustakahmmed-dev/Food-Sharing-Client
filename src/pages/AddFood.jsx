@@ -4,23 +4,37 @@ import { AuthContext } from "../contexts/AuthContext";
 
 
 const AddFood = () => {
-    const {user} = use(AuthContext);
+    const { user } = use(AuthContext);
 
     const handlePost = (e) => {
         e.preventDefault();
         const form = e.target;
         const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
-        // console.log(data)
+        console.log(data)
+
+        //Send data to server and mongodb
+        fetch('http://localhost:5000/posts', {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(resData => {
+            console.log("after posting, ", resData)
+        })
+
     }
 
     return (
         <div className="max-w-3xl mx-auto bg-white shadow-md rounded px-8 py-6">
             <div>
-            <h2 className="text-2xl text-cyan-500 font-semibold mb-6 text-center">Donate Food Now</h2>
-            <p className="mb-6 text-gray-700">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates iure ipsam perferendis commodi repellat vel deserunt ab expedita ducimus adipisci?
-            </p>
+                <h2 className="text-2xl text-cyan-500 font-semibold mb-6 text-center">Donate Food Now</h2>
+                <p className="mb-6 text-gray-700">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates iure ipsam perferendis commodi repellat vel deserunt ab expedita ducimus adipisci?
+                </p>
             </div>
             <form onSubmit={handlePost} className="space-y-4">
                 <input type="text" name="title" placeholder="Food name" className="input input-bordered w-full" required />
@@ -29,7 +43,7 @@ const AddFood = () => {
 
                 <input type="number" name="quantity" placeholder="Food quantity" className="input input-bordered w-full" required />
 
-                <input type="text" name="pickupLocation" placeholder="Pickup location" className="input input-bordered w-full" required/>
+                <input type="text" name="pickupLocation" placeholder="Pickup location" className="input input-bordered w-full" required />
 
                 <input type="date" name="expiredDate" placeholder="Expired Date/Time" className="input input-bordered w-full" required />
 
