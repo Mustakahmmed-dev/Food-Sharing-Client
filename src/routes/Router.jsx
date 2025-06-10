@@ -4,6 +4,7 @@ import Home from "../pages/Home";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import ErrorPage from "../pages/ErrorPage";
+import AddFood from "../pages/AddFood";
 
 export const Router = createBrowserRouter([
     {
@@ -22,6 +23,10 @@ export const Router = createBrowserRouter([
             {
                 path: "login",
                 Component: Login
+            },
+            {
+                path: "add-food",
+                Component: AddFood
             }
         ]
     }
