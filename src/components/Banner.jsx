@@ -3,7 +3,7 @@ import { Typewriter } from "react-simple-typewriter";
 const Banner = () => {
     return (
         <div className="hero min-h-screen">
-            <div className="hero-content ">
+            <div className="hero-content flex-col md:flex-row">
 
                 <div className="flex-1">
                     <h1 className="text-5xl font-bold bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 bg-clip-text text-transparent">

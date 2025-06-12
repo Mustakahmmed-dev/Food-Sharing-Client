@@ -11,7 +11,7 @@ const AddFood = () => {
         const form = e.target;
         const formData = new FormData(form);
         const data = Object.fromEntries(formData.entries());
-        console.log(data)
+        // console.log(data)
 
         //Send data to server and mongodb
         fetch('http://localhost:5000/posts', {

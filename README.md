@@ -10,8 +10,7 @@ Server Side=> git remote add origin https://github.com/Programming-Hero-Web-Cour
 - React simple typewriter
 - TailwindCSS
 - DaisyUI
-
-## Action Plans
-1. Setup and Initialization: done
-2. Routes setup: done
-3. Navbar
+- Firebase
+- React Toastify
+- Express, cors, dotenv
+- MongoDB
