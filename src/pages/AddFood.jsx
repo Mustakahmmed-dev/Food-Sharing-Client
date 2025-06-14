@@ -1,6 +1,7 @@
 
 import { use } from "react";
 import { AuthContext } from "../contexts/AuthContext";
+import { toast } from "react-toastify";
 
 
 const AddFood = () => {
@@ -23,7 +24,9 @@ const AddFood = () => {
         })
         .then(res => res.json())
         .then(resData => {
-            console.log("after posting, ", resData)
+            // console.log("after posting, ", resData)
+            toast.success("Post successful!");
+            form.reset();
         })
 
     }
@@ -53,6 +56,7 @@ const AddFood = () => {
                 <select name="availability" className="select select-bordered w-full" required>
                     <option value="available" defaultChecked>Available</option>
                     <option value="not available">Not Available</option>
+                    <option value="upcoming">Upcoming</option>
                 </select>
                 <label htmlFor="Donor Details" className="label">Donor Details</label>
                 <input type="text" name="donorImage" value={`${user.photoURL && user.photoURL}`} readOnly className="input input-bordered w-full bg-gray-100 cursor-not-allowed" />

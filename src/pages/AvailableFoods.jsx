@@ -38,7 +38,7 @@ const AvailableFoods = () => {
             <div className="border border-gray-300 mb-5"></div>
 
             <div className={`grid ${layout ? "grid-cols-2" : "grid-cols-3"} gap-4 my-6`}>
-                {
+                 {
                     posts.map(post => <FoodPostCard post={post} key={post._id}></FoodPostCard>)
                 }
             </div>

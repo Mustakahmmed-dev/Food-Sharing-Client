@@ -6,11 +6,14 @@ import Register from "../pages/Register";
 import ErrorPage from "../pages/ErrorPage";
 import AddFood from "../pages/AddFood";
 import AvailableFoods from "../pages/AvailableFoods";
+import PrivateRoute from "./PrivateRoute";
+import Loader from "../components/Loader";
 
 export const Router = createBrowserRouter([
     {
         path: "/",
         Component: RootLayout,
+        hydrateFallbackElement: <Loader></Loader>,
         errorElement: <ErrorPage></ErrorPage>,
         children: [
             {
@@ -27,11 +30,15 @@ export const Router = createBrowserRouter([
             },
             {
                 path: "add-food",
-                Component: AddFood
+                element: <PrivateRoute>
+                    <AddFood />
+                </PrivateRoute>
             },
             {
                 path: "available-foods",
-                Component: AvailableFoods
+                element: <PrivateRoute>
+                    <AvailableFoods />
+                </PrivateRoute>
             }
         ]
     }

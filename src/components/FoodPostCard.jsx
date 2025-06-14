@@ -3,6 +3,7 @@ import { Link } from "react-router";
 const FoodPostCard = ({ post }) => {
     // console.log(post)
     const { title, quantity, pickupLocation, image, availability, additionalNotes, expiredDate, name, email, donorImage } = post;
+   
     return (
         <div className="card bg-base-100 shadow-xl">
             <figure>
@@ -11,9 +12,9 @@ const FoodPostCard = ({ post }) => {
             <div className="card-body">
                 <h2 className="card-title text-lg font-semibold">{title}</h2>
 
-                <div className="flex justify-between text-sm text-green-500">
-                    <p className="font-semibold"><span>Quantity:</span> {quantity}</p>
-                    <p className="font-semibold"><span>Available:</span> {availability}</p>
+                <div className="flex justify-between text-sm">
+                    <p className="font-semibold">Quantity: <span className={`${availability == 'available' ? 'text-green-500' : 'text-red-500'}`}>{quantity}</span> </p>
+                    <p className="font-semibold">Available:<span className={`${availability == 'available' ? 'text-green-500' : 'text-red-500'}`}>{availability}</span> </p>
                 </div>
 
                 <p className="text-sm"><span className="font-medium">Pickup:</span> {pickupLocation}</p>
