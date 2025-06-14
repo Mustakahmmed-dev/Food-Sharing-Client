@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 const FoodPostCard = ({ post }) => {
     // console.log(post)
-    const { title, quantity, pickupLocation, image, availability, additionalNotes, expiredDate, name, email, donorImage } = post;
+    const {_id, title, quantity, pickupLocation, image, availability, additionalNotes, expiredDate, name, email, donorImage } = post;
    
     return (
         <div className="card bg-base-100 shadow-xl">
@@ -26,7 +26,7 @@ const FoodPostCard = ({ post }) => {
                 </div>
 
                 <div className="card-actions mt-4 justify-end">
-                    <Link className="btn btn-sm btn-info text-white">
+                    <Link to={`/food-details/${_id}`} className="btn btn-sm btn-info text-white">
                         View Details
                     </Link>
                 </div>

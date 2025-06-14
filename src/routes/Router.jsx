@@ -8,12 +8,12 @@ import AddFood from "../pages/AddFood";
 import AvailableFoods from "../pages/AvailableFoods";
 import PrivateRoute from "./PrivateRoute";
 import Loader from "../components/Loader";
+import SingleFoodDetails from "../pages/SingleFoodDetails";
 
 export const Router = createBrowserRouter([
     {
         path: "/",
         Component: RootLayout,
-        hydrateFallbackElement: <Loader></Loader>,
         errorElement: <ErrorPage></ErrorPage>,
         children: [
             {
@@ -38,6 +38,13 @@ export const Router = createBrowserRouter([
                 path: "available-foods",
                 element: <PrivateRoute>
                     <AvailableFoods />
+                </PrivateRoute>
+            },
+            {
+                path: "food-details/:id",
+                loader: () => fetch("http://localhost:5000/posts"),
+                element: <PrivateRoute>
+                    <SingleFoodDetails></SingleFoodDetails>
                 </PrivateRoute>
             }
         ]

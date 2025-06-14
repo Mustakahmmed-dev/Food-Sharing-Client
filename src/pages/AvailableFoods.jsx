@@ -3,6 +3,7 @@ import { LuGrid2X2Check } from "react-icons/lu";
 import { CiGrid2V } from "react-icons/ci";
 import FoodPostCard from "../components/FoodPostCard";
 import { AuthContext } from "../contexts/AuthContext";
+import { data } from "react-router";
 
 const foodsServer = import.meta.env.VITE_ServerLink;
 
@@ -14,10 +15,12 @@ const AvailableFoods = () => {
     // console.log(posts)
 
     useEffect(() => {
-        fetch(`${foodsServer}/posts`)
+        fetch(`http://localhost:5000/posts`)
             .then(res => res.json())
             .then(data => {
-                setPosts(data);
+                const availableFoods = data.filter(food => food.availability === 'available');
+                availableFoods.sort((a, b) => new Date(a.expiredDate) - new Date(b.expiredDate));
+                setPosts(availableFoods);
                 setLoading(false)
             })
     }, [])
