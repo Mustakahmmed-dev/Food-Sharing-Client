@@ -1,11 +1,13 @@
 import { use, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../contexts/AuthContext";
 import { toast } from "react-toastify";
 
 const Register = () => {
     const { createUser, updateUser, setUser } = use(AuthContext);
     const [error, setError] = useState('');
+
+    const navigate = useNavigate();
 
     const handleRegister = (e) => {
         e.preventDefault();
@@ -28,8 +30,9 @@ const Register = () => {
             .then(result => {
                 const createdUser = result.user;
                 updateUser({ displayName: name, photoURL: photo }).then(() => {
-                    toast.success("Congrats! Your account has been created successfully.")
-                    setUser(createdUser)
+                    toast.success("Congrats! Your account has been created successfully.");
+                    setUser(createdUser);
+                    navigate("/");
                 })
 
             }).catch(error => {
@@ -46,13 +49,13 @@ const Register = () => {
                     <form onSubmit={handleRegister} action="">
                         <fieldset className="fieldset">
                             <label className="label">Full Name</label>
-                            <input type="text" name="name" className="input w-full" placeholder="Full name" />
+                            <input type="text" name="name" className="input w-full" placeholder="Full name" required />
                             <label className="label">Email</label>
-                            <input type="email" name="email" className="input w-full" placeholder="Email" />
+                            <input type="email" name="email" className="input w-full" placeholder="Email" required />
                             <label className="label">Photo URL</label>
-                            <input type="text" name="photo" className="input w-full" placeholder="Paste your photo url" />
+                            <input type="text" name="photo" className="input w-full" placeholder="Paste your photo url" required />
                             <label className="label">Password</label>
-                            <input type="password" name="password" className="input w-full" placeholder="Password" />
+                            <input type="password" name="password" className="input w-full" placeholder="Password" required/>
                             <button type="submit" className="btn btn-neutral mt-4">Create account</button>
                         </fieldset>
                     </form>
