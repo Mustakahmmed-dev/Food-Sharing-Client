@@ -4,7 +4,7 @@ import FoodRequestDetails from "../components/FoodRequestDetails";
 
 const MyFoodRequests = () => {
     const loadedData = useLoaderData();
-    // console.log(loadedData);
+    console.log(loadedData);
 
     return (
             <div className="flex flex-col md:flex-row gap-4 my-10 relative">
@@ -15,7 +15,7 @@ const MyFoodRequests = () => {
                 <div className="flex-grow-1 shadow-sm rounded-lg p-2">
                     <h1 className="text-5xl font-bold mb-4 text-cyan-500 text-center">My Food Requests </h1>
                     <div className="overflow-x-auto">
-                        <table className="table">
+                        <table className="table capitalize">
                             {/* head */}
                             <thead>
                                 <tr>
@@ -24,6 +24,7 @@ const MyFoodRequests = () => {
                                     <th>Pickup Location</th>
                                     <th>Requested Date</th>
                                     <th>Expires Date</th>
+                                    <th>Status</th>
                                     <th>Actions</th>
                                 </tr>
                             </thead>

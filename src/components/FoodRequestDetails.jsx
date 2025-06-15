@@ -1,6 +1,6 @@
 
 const FoodRequestDetails = ({ data }) => {
-    const { donorName, image, donorEmail, expiredDate, requestDate, pickupLocation, title } = data;
+    const {status, donorName, image, donorEmail, expiredDate, requestDate, pickupLocation, title } = data;
 
     return (
         <tr>
@@ -23,6 +23,7 @@ const FoodRequestDetails = ({ data }) => {
             <td> {pickupLocation} </td>
             <td> {requestDate} </td>
             <td> {expiredDate} </td>
+            <td className="text-green-500 font-semibold"> {status} </td>
             <td>
                 <div className="flex items-center">
                     <button className="btn btn-sm">Receive</button>
