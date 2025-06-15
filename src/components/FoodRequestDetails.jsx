@@ -10,7 +10,7 @@ const FoodRequestDetails = ({ data }) => {
                         <div className="mask mask-squircle h-12 w-12">
                             <img
                                 src={image}
-                                alt="Donor's photo" />
+                                alt="Food image" />
                         </div>
                     </div>
                     <div>

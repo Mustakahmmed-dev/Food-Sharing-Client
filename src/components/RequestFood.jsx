@@ -25,7 +25,7 @@ const RequestFood = ({ singleData }) => {
             .then(result => {
                 if (result.success) {
                     toast.success("Food request successful!");
-                    navigate("/my-food-requests")
+                    navigate("/my-requests")
                 } else {
                     toast.error("Failed to request food.");
                 }

@@ -10,7 +10,7 @@ const Navbar = () => {
         <li> <NavLink to="/available-foods" className="font-semibold ">Available Foods</NavLink> </li>
         <li> <NavLink to="/add-food" className="font-semibold ">Add Food</NavLink> </li>
         <li> <NavLink to="/manage-foods" className="font-semibold ">Manage My Foods</NavLink> </li>
-        <li> <NavLink to="/my-food-requests" className="font-semibold ">My Food Request</NavLink> </li>
+        <li> <NavLink to="/my-requests" className="font-semibold ">My Food Requests</NavLink> </li>
     </>
 
     const { user, logOutUser } = use(AuthContext);
@@ -42,7 +42,7 @@ const Navbar = () => {
             <div className="navbar-end gap-2">
                 {
                     user ? <>
-                        <img className="w-14 rounded-full outline-green-400 outline-1" src={user && user.photoURL} alt="User profile photo" />
+                        <Link to="/my-profile"><img className="w-14 rounded-full outline-green-400 outline-1" src={user && user.photoURL} alt="User profile photo" /></Link>
                         <button onClick={logOutUser} className="btn btn-neutral">Log Out</button>
                     </>
                         :

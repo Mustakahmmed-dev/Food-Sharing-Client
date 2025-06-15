@@ -1,7 +1,7 @@
 import { useLoaderData } from "react-router";
 import UserProfile from "../components/UserProfile";
 import FoodRequestDetails from "../components/FoodRequestDetails";
-import { use } from "react";
+import { Suspense, use } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 
 const MyFoodRequests = () => {
@@ -36,9 +36,11 @@ const MyFoodRequests = () => {
                                 </tr>
                             </thead>
                             <tbody>
+                                <Suspense fallback={<span>Looding...</span>}>
                                 {
                                     filteredData.map(data => <FoodRequestDetails key={data._id} data={data}></FoodRequestDetails>)
                                 }
+                                </Suspense>
                             </tbody>
                         </table>
                     </div>

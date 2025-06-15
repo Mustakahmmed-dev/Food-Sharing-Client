@@ -10,6 +10,7 @@ import PrivateRoute from "./PrivateRoute";
 import Loader from "../components/Loader";
 import SingleFoodDetails from "../pages/SingleFoodDetails";
 import MyFoodRequests from "../pages/MyFoodRequests";
+import UserProfile from "../components/UserProfile";
 
 export const Router = createBrowserRouter([
     {
@@ -28,6 +29,12 @@ export const Router = createBrowserRouter([
             {
                 path: "login",
                 Component: Login
+            },
+            {
+                path: "my-profile",
+                element: <PrivateRoute>
+                    <UserProfile />
+                </PrivateRoute>
             },
             {
                 path: "add-food",
@@ -49,9 +56,8 @@ export const Router = createBrowserRouter([
                 </PrivateRoute>
             },
             {
-                path: "my-food-requests",
+                path: "my-requests",
                 loader: () => fetch("http://localhost:5000/requests"),
-                hydrateFallbackElement: <Loader></Loader>,
                 element: <PrivateRoute>
                     <MyFoodRequests></MyFoodRequests>
                 </PrivateRoute>
