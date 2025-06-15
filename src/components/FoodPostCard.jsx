@@ -10,7 +10,7 @@ const FoodPostCard = ({ post }) => {
                 <img src={image} alt={title} className="h-48 w-full object-cover" />
             </figure>
             <div className="card-body">
-                <h2 className="card-title text-lg font-semibold">{title}</h2>
+                <h2 className="card-title text-lg font-semibold capitalize">{title}</h2>
 
                 <div className="flex justify-between text-sm">
                     <p className="font-semibold">Quantity: <span className={`${availability == 'available' ? 'text-green-500' : 'text-red-500'}`}>{quantity}</span> </p>
