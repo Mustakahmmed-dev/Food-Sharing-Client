@@ -1,10 +1,17 @@
 import { useLoaderData } from "react-router";
 import UserProfile from "../components/UserProfile";
 import FoodRequestDetails from "../components/FoodRequestDetails";
+import { use } from "react";
+import { AuthContext } from "../contexts/AuthContext";
 
 const MyFoodRequests = () => {
+    const {user} = use(AuthContext);
+
     const loadedData = useLoaderData();
-    console.log(loadedData);
+    // console.log(loadedData);
+
+    const filteredData = loadedData.filter(data => data.userEmail === user.email);
+    // console.log(filteredData)
 
     return (
             <div className="flex flex-col md:flex-row gap-4 my-10 relative">
@@ -30,7 +37,7 @@ const MyFoodRequests = () => {
                             </thead>
                             <tbody>
                                 {
-                                    loadedData.map(data => <FoodRequestDetails key={data._id} data={data}></FoodRequestDetails>)
+                                    filteredData.map(data => <FoodRequestDetails key={data._id} data={data}></FoodRequestDetails>)
                                 }
                             </tbody>
                         </table>
