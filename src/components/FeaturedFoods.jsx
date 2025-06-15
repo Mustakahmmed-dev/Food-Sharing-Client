@@ -1,9 +1,38 @@
+import { Suspense, useEffect, useState } from "react";
+import { toast } from "react-toastify";
+import FeaturedFoodCard from "./FeaturedFoodCard";
+import { Link } from "react-router";
+import Loader from "./Loader";
 
 const FeaturedFoods = () => {
-    return(
+    const [food, setFood] = useState([]);
+    // console.log(food)
+
+    useEffect(() => {
+        fetch(`http://localhost:5000/posts`)
+            .then(res => res.json())
+            .then(data => {
+                const sortedData = data.sort((a, b) => b.quantity - a.quantity).slice(0, 6);
+                setFood(sortedData);
+            }).catch(error => toast.error(error.message))
+        }, [])
+
+    return (
         <div className="text-center my-10">
-            <h1 className="text-3xl">Featured Foods</h1>
-            <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vel nobis autem molestiae repellat. Tempore fugiat reiciendis iure excepturi numquam ducimus?</p>
+            <div>
+                <h1 className="text-3xl my-2">Featured Foods</h1>
+                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vel nobis autem molestiae repellat. Tempore fugiat reiciendis iure excepturi numquam ducimus?</p>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 mt-8">
+                <Suspense fallback={<span>Loading...</span>}>
+                {
+                    food.map(foo => <FeaturedFoodCard key={foo._id} foo={foo}></FeaturedFoodCard>)
+                }
+                </Suspense>
+            </div>
+            <Link to="/available-foods" className="btn btn-wide bg-cyan-500 text-white my-4">See All Posts</Link>
+
         </div>
     )
 }
