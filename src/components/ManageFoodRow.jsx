@@ -16,7 +16,6 @@ const ManageFoodRow = ({ data }) => {
             confirmButtonText: 'Yes, delete it!'
         }).then((result) => {
             if (result.isConfirmed) {
-                // Perform DELETE if confirmed
                 fetch(`http://localhost:5000/posts/${_id}`, {
                     method: "DELETE"
                 })
