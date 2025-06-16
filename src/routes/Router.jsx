@@ -12,6 +12,7 @@ import SingleFoodDetails from "../pages/SingleFoodDetails";
 import MyFoodRequests from "../pages/MyFoodRequests";
 import UserProfile from "../components/UserProfile";
 import ManageMyFoods from "../pages/ManageMyFoods";
+import UpdateFoodCard from "../components/UpdateFoodCard";
 
 export const Router = createBrowserRouter([
     {
@@ -69,6 +70,11 @@ export const Router = createBrowserRouter([
                 element: <PrivateRoute>
                     <ManageMyFoods></ManageMyFoods>
                 </PrivateRoute>
+            },
+            {
+                path: "manage-foods/update/:id",
+                loader: ({params}) => fetch(`http://localhost:5000/posts/${params.id}`),
+                element: <UpdateFoodCard></UpdateFoodCard>
             }
         ]
     }

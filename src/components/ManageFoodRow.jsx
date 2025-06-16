@@ -1,8 +1,36 @@
+import { Link } from "react-router";
+import Swal from "sweetalert2";
 
-const ManageFoodRow = ({data}) => {
-    const {title, quantity, name, donorImage, availability, expiredDate} = data;
+const ManageFoodRow = ({ data }) => {
+    const { _id, title, quantity, name, donorImage, availability, expiredDate } = data;
     // console.log(data)
-    
+
+    const handleDelete = () => {
+        Swal.fire({
+            title: 'Are you sure?',
+            text: "You won't be able to revert this!",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#3085d6',
+            cancelButtonColor: '#d33',
+            confirmButtonText: 'Yes, delete it!'
+        }).then((result) => {
+            if (result.isConfirmed) {
+                // Perform DELETE if confirmed
+                fetch(`http://localhost:5000/posts/${_id}`, {
+                    method: "DELETE"
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.deletedCount > 0) {
+                            Swal.fire('Deleted!', 'Your item has been deleted.', 'success');
+                            window.location.reload();
+                        }
+                    });
+            }
+        });
+    };
+
     return (
         <tr>
             <td>
@@ -26,8 +54,8 @@ const ManageFoodRow = ({data}) => {
             <td className="text-green-500 font-semibold"> {availability} </td>
             <td>
                 <div className="flex items-center">
-                    <button className="btn btn-sm">Update</button>
-                    <button className="btn btn-sm">Delete</button>
+                    <Link to={`/manage-foods/update/${_id}`}> Update </Link>
+                    <button onClick={handleDelete} className="btn btn-sm">Delete</button>
                 </div>
             </td>
         </tr>
