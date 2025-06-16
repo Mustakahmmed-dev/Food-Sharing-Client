@@ -1,9 +1,29 @@
 import { Link } from "react-router";
 import Swal from "sweetalert2";
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 const ManageFoodRow = ({ data }) => {
     const { _id, title, quantity, name, donorImage, availability, expiredDate } = data;
     // console.log(data)
+
+    const queryClient = useQueryClient();
+    const { mutate: deleteFood } = useMutation({
+        mutationFn: async (_id) => {
+            const res = await fetch(`http://localhost:5000/posts/${_id}`, {
+                method: 'DELETE',
+            });
+            return res.json();
+        },
+        onSuccess: (data) => {
+            if (data.deletedCount > 0) {
+                Swal.fire('Deleted!', 'Your item has been deleted.', 'success');
+                queryClient.invalidateQueries({ queryKey: ['foods'] }); // Invalidate relevant query key
+            }
+        },
+        onError: () => {
+            Swal.fire('Error!', 'Failed to delete the item.', 'error');
+        },
+    });
 
     const handleDelete = () => {
         Swal.fire({
@@ -13,19 +33,11 @@ const ManageFoodRow = ({ data }) => {
             showCancelButton: true,
             confirmButtonColor: '#3085d6',
             cancelButtonColor: '#d33',
-            confirmButtonText: 'Yes, delete it!'
+            confirmButtonText: 'Yes, delete it!',
         }).then((result) => {
             if (result.isConfirmed) {
-                fetch(`http://localhost:5000/posts/${_id}`, {
-                    method: "DELETE"
-                })
-                    .then(res => res.json())
-                    .then(data => {
-                        if (data.deletedCount > 0) {
-                            Swal.fire('Deleted!', 'Your item has been deleted.', 'success');
-                            window.location.reload();
-                        }
-                    });
+                deleteFood(_id);
+                window.location.reload();
             }
         });
     };
