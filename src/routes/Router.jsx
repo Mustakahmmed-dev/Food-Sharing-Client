@@ -11,6 +11,7 @@ import Loader from "../components/Loader";
 import SingleFoodDetails from "../pages/SingleFoodDetails";
 import MyFoodRequests from "../pages/MyFoodRequests";
 import UserProfile from "../components/UserProfile";
+import ManageMyFoods from "../pages/ManageMyFoods";
 
 export const Router = createBrowserRouter([
     {
@@ -60,6 +61,13 @@ export const Router = createBrowserRouter([
                 loader: () => fetch("http://localhost:5000/requests"),
                 element: <PrivateRoute>
                     <MyFoodRequests></MyFoodRequests>
+                </PrivateRoute>
+            },
+            {
+                path: "manage-foods",
+                loader: () => fetch("http://localhost:5000/posts"),
+                element: <PrivateRoute>
+                    <ManageMyFoods></ManageMyFoods>
                 </PrivateRoute>
             }
         ]

@@ -8,7 +8,7 @@ const FeaturedFoodCard = ({ foo }) => {
         <div className="card bg-slate-100 shadow-sm">
             <figure>
                 <img
-                    className="w-full object-cover rounded relative"
+                    className="w-full h-[200px] object-cover rounded relative"
                     src={image}
                     alt="Shoes" />
             </figure>
