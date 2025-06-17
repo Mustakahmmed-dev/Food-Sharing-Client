@@ -2,6 +2,8 @@ import { Link } from "react-router";
 import Swal from "sweetalert2";
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+const serverLink = import.meta.env.VITE_ServerLink;
+
 const ManageFoodRow = ({ data }) => {
     const { _id, title, quantity, name, donorImage, availability, expiredDate } = data;
     // console.log(data)
@@ -9,7 +11,7 @@ const ManageFoodRow = ({ data }) => {
     const queryClient = useQueryClient();
     const { mutate: deleteFood } = useMutation({
         mutationFn: async (_id) => {
-            const res = await fetch(`http://localhost:5000/posts/${_id}`, {
+            const res = await fetch(`${serverLink}/posts/${_id}`, {
                 method: 'DELETE',
             });
             return res.json();

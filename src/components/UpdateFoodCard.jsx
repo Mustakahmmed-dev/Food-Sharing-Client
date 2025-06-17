@@ -1,6 +1,8 @@
 import { useLoaderData, useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
+const serverLink = import.meta.env.VITE_ServerLink;
+
 const UpdateFoodCard = () => {
     const loadedData = useLoaderData();
     // console.log(loadedData);
@@ -15,7 +17,7 @@ const UpdateFoodCard = () => {
         // console.log(updatedData);
 
         // Update connection with server
-        fetch(`http://localhost:5000/posts/${loadedData._id}`, {
+        fetch(`${serverLink}/posts/${loadedData._id}`, {
             method: "PUT",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(updatedData),

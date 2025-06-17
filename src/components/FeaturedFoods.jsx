@@ -5,11 +5,14 @@ import { Link } from "react-router";
 import Loader from "./Loader";
 import { useQuery } from "@tanstack/react-query";
 
+const serverLink = import.meta.env.VITE_ServerLink;
+// console.log(serverLink)
+
 const FeaturedFoods = () => {
     const { data: food = [], isLoading } = useQuery({
         queryKey: ['featuredFoods'],
         queryFn: () =>
-            fetch('http://localhost:5000/posts')
+            fetch(`${serverLink}/posts`)
                 .then(res => res.json())
                 .then(data => data.sort((a, b) => b.quantity - a.quantity).slice(0, 6))
     });

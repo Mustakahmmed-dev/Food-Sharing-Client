@@ -3,6 +3,8 @@ import { AuthContext } from "../contexts/AuthContext";
 import { useNavigate } from "react-router";
 import { toast } from "react-toastify";
 
+const serverLink = import.meta.env.VITE_ServerLink;
+
 const RequestFood = ({ singleData }) => {
     const {user} = use(AuthContext);
     const navigate = useNavigate();
@@ -16,7 +18,7 @@ const RequestFood = ({ singleData }) => {
         const data = Object.fromEntries(formData.entries());
         data.status = "requested";
         
-        fetch('http://localhost:5000/requests', {
+        fetch(`${serverLink}/requests`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(data)

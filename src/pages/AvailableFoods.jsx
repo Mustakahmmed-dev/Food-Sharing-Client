@@ -5,7 +5,7 @@ import FoodPostCard from "../components/FoodPostCard";
 import { AuthContext } from "../contexts/AuthContext";
 import { data } from "react-router";
 
-const foodsServer = import.meta.env.VITE_ServerLink;
+const serverLink = import.meta.env.VITE_ServerLink;
 
 const AvailableFoods = () => {
     const { loading, setLoading } = use(AuthContext);
@@ -15,7 +15,7 @@ const AvailableFoods = () => {
     // console.log(posts)
 
     useEffect(() => {
-        fetch(`http://localhost:5000/posts`)
+        fetch(`${serverLink}/posts`)
             .then(res => res.json())
             .then(data => {
                 const availableFoods = data.filter(food => food.availability === 'available');

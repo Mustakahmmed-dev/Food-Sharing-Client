@@ -14,6 +14,8 @@ import UserProfile from "../components/UserProfile";
 import ManageMyFoods from "../pages/ManageMyFoods";
 import UpdateFoodCard from "../components/UpdateFoodCard";
 
+const serverLink = import.meta.env.VITE_ServerLink;
+
 export const Router = createBrowserRouter([
     {
         path: "/",
@@ -52,28 +54,28 @@ export const Router = createBrowserRouter([
             },
             {
                 path: "food-details/:id",
-                loader: () => fetch("http://localhost:5000/posts"),
+                loader: () => fetch(`${serverLink}/posts`),
                 element: <PrivateRoute>
                     <SingleFoodDetails></SingleFoodDetails>
                 </PrivateRoute>
             },
             {
                 path: "my-requests",
-                loader: () => fetch("http://localhost:5000/requests"),
+                loader: () => fetch(`${serverLink}/requests`),
                 element: <PrivateRoute>
                     <MyFoodRequests></MyFoodRequests>
                 </PrivateRoute>
             },
             {
                 path: "manage-foods",
-                loader: () => fetch("http://localhost:5000/posts"),
+                loader: () => fetch(`${serverLink}/posts`),
                 element: <PrivateRoute>
                     <ManageMyFoods></ManageMyFoods>
                 </PrivateRoute>
             },
             {
                 path: "manage-foods/update/:id",
-                loader: ({params}) => fetch(`http://localhost:5000/posts/${params.id}`),
+                loader: ({ params }) => fetch(`${serverLink}/posts/${params.id}`),
                 element: <UpdateFoodCard></UpdateFoodCard>
             }
         ]

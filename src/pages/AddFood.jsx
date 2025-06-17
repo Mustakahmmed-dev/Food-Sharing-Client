@@ -3,6 +3,7 @@ import { use } from "react";
 import { AuthContext } from "../contexts/AuthContext";
 import { toast } from "react-toastify";
 
+const serverLink = import.meta.env.VITE_ServerLink;
 
 const AddFood = () => {
     const { user } = use(AuthContext);
@@ -15,7 +16,7 @@ const AddFood = () => {
         // console.log(data)
 
         //Send data to server and mongodb
-        fetch('http://localhost:5000/posts', {
+        fetch(`${serverLink}/posts`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
