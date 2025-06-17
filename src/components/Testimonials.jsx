@@ -2,19 +2,19 @@
 const testimonials = [
         {
             name: "Fatima Noor",
-            image: "https://i.ibb.co/Tc2xdFH/user1.jpg",
+            image: "https://i.ibb.co/CKkskXDW/1676412102828.jpg",
             quote: "This platform truly changed lives. The food donation system is seamless, and the people are kind-hearted.",
             title: "Community Volunteer"
         },
         {
             name: "Mohammad Anas",
-            image: "https://i.ibb.co/zZ9Fg7n/user2.jpg",
+            image: "https://i.ibb.co/HmrLrdQ/stock-photo-charity-donation-and-volunteering-concept-happy-smiling-male-volunteer-with-food-in-box.jpg",
             quote: "Managing donations has never been this easy. I love how organized and efficient the system is!",
             title: "Local Donor"
         },
         {
             name: "Layla Karim",
-            image: "https://i.ibb.co/7Rg3vr4/user3.jpg",
+            image: "https://i.ibb.co/rfdfWcHK/images-q-tbn-ANd9-Gc-QO6l-w7mc-Zk5-Qds-YE-pp-EA-NUM4li-Jga-Yc-Tg-s.jpg",
             quote: "A blessing for our community. The transparency and communication are excellent!",
             title: "Aid Recipient"
         }
