@@ -1,4 +1,5 @@
 import { Typewriter } from "react-simple-typewriter";
+import { motion } from "framer-motion";
 
 const Banner = () => {
     return (
@@ -19,10 +20,17 @@ const Banner = () => {
                     <button className="btn bg-gradient-to-r from-orange-500 via-pink-500 to-red-500 text-white border-none shadow-lg hover:brightness-110 transition">Get Started</button>
                 </div>
 
-                <div className="flex-1">
-                    <img
-                        src="https://i.ibb.co/GvkMCMtX/foodgiving.jpg"
-                        className="max-w-sm rounded-lg shadow-2xl"
+                <div className="flex-1 p-2">
+                    <motion.img
+                        src="https://i.ibb.co/Kj298Jqw/pexels-photo-6646864.jpg"
+                        className="rounded-lg shadow-2xl object-cover"
+                        animate={{ scale: [1, 1.05, 1] }}
+                        transition={{
+                            duration: 2,
+                            repeat: Infinity,
+                            repeatType: "loop",
+                            ease: "easeInOut"
+                        }}
                     />
                 </div>
             </div>
