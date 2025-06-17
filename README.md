@@ -2,9 +2,9 @@
 - https://sharemeal-ass-11.web.app
 
 ## Private Repositories:
-Client side=> https://classroom.github.com/a/Uo0qsF9e
+Client side=> https://github.com/Programming-Hero-Web-Course4/b11a11-client-side-Mustakahmmed-dev
 
-Server Side=> git remote add origin https://github.com/Programming-Hero-Web-Course4/b11a11-server-side-Mustakahmmed-dev
+Server Side=> https://github.com/Programming-Hero-Web-Course4/b11a11-server-side-Mustakahmmed-dev
 
 ## Installations
 - React
