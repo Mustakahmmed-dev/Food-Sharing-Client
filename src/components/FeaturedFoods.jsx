@@ -19,8 +19,10 @@ const FeaturedFoods = () => {
     return (
         <div className="text-center my-10">
             <div>
-                <h1 className="text-3xl my-2">Featured Foods</h1>
-                <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Vel nobis autem molestiae repellat. Tempore fugiat reiciendis iure excepturi numquam ducimus?</p>
+                <h1 className="text-3xl font-bold text-cyan-500 my-2">Featured Foods</h1>
+                <p>
+                    Discover our top-picked food donations, carefully selected based on quantity and freshness. These featured items are available in high demand and are ready for immediate pickup. Explore the most generous contributions from our donors and grab what’s best for your needs!
+                </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-8 gap-5">
