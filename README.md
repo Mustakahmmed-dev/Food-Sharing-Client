@@ -34,5 +34,6 @@ ShareMeal is a food sharing platform where donors can add food listings and thos
 - Donors can create and manage food listings  
 - Users can browse and request available food  
 - Real-time notifications  
-- Responsive UI built with TailwindCSS and DaisyUI  
+- Responsive UI built with TailwindCSS and DaisyUI
+![FeatureFoods](./FeaturedFoods.png)  
 
